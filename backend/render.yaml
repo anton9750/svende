@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fithub-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: TOKEN_ACCESS_KEY
+        sync: false
+      - key: TOKEN_ACCESS_EXPIRATION_SECS
+        value: "3600"
+      - key: TOKEN_REFRESH_KEY
+        sync: false
+      - key: TOKEN_REFRESH_EXPIRATION_SECS
+        value: "86400"
+    # NOTE: Render's free plan has an ephemeral filesystem - dev.db (and
+    # anything written to it, like signups/bookings) resets on every
+    # restart/redeploy. Attach a paid persistent disk mounted at the
+    # backend's working directory if you need data to survive restarts.

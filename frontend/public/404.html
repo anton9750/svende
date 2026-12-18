@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>fithub-api</title>
+    <!-- #github-pages - GitHub Pages has no server-side router, so any
+         unknown path (e.g. a refresh on /search) lands here. This stashes
+         the attempted path and bounces back to index.html, which restores
+         it (see the script in index.html) so React Router can take over. -->
+    <script>
+      sessionStorage.redirect = location.href;
+    </script>
+    <meta http-equiv="refresh" content="0; URL='/fithub-fullstack/'" />
+  </head>
+  <body></body>
+</html>
